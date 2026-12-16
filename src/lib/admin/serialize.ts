@@ -1,12 +1,8 @@
-// ---------------------------------------------------------------------------
-// Serialize frontmatter + body back into a Markdown file with YAML front matter
-// ---------------------------------------------------------------------------
+import { stringify } from "yaml";
+import { z } from "astro/zod";
 
-/**
- * Preferred key ordering per collection type.
- * Keys present in the list appear first in order; any remaining keys
- * are appended alphabetically afterwards.
- */
+const calendarDate = z.union([z.string().date(), z.string().datetime({ offset: true })]);
+
 const POST_KEY_ORDER = [
   "title",
   "date",
@@ -33,6 +29,7 @@ const AUTHOR_KEY_ORDER = [
 
 const ISSUE_KEY_ORDER = [
   "title",
+  "status",
   "date",
   "endDate",
   "number",
@@ -53,97 +50,30 @@ const CONTACT_KEY_ORDER = [
   "notice",
 ];
 
-/**
- * Convert a frontmatter value to a YAML-safe string representation.
- * Handles the subset of types we actually encounter in post frontmatter.
- */
-function yamlValue(value: unknown, indent = 0): string {
-  if (value === null || value === undefined) return "";
-
-  if (typeof value === "boolean") return value ? "true" : "false";
-  if (typeof value === "number") return String(value);
-
-  if (value instanceof Date) {
-    return value.toISOString();
-  }
-
-  if (typeof value === "string") {
-    // Dates that look like ISO strings: keep unquoted
-    if (/^\d{4}-\d{2}-\d{2}T[\d:.]+Z?$/.test(value)) {
-      return value;
-    }
-    // Strings that need quoting: contain colons, leading/trailing spaces,
-    // special YAML chars, or look like numbers/booleans
-    if (
-      /[:#{}[\],&*?|>!%@`]/.test(value) ||
-      /^[\s]|[\s]$/.test(value) ||
-      /^(true|false|yes|no|null|~)$/i.test(value) ||
-      /^-?\d+(\.\d+)?$/.test(value) ||
-      value === ""
-    ) {
-      return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
-    }
-    return value;
-  }
-
-  if (Array.isArray(value)) {
-    if (value.length === 0) return "[]";
-    const prefix = " ".repeat(indent);
-    return "\n" + value.map((v) => `${prefix}  - ${yamlValue(v, indent + 2)}`).join("\n");
-  }
-
-  if (typeof value === "object") {
-    const prefix = " ".repeat(indent);
-    const entries = Object.entries(value as Record<string, unknown>).filter(
-      ([, v]) => v !== undefined && v !== null && v !== "",
-    );
-    if (entries.length === 0) return "{}";
-    return (
-      "\n" +
-      entries
-        .map(([k, v]) => `${prefix}  ${k}: ${yamlValue(v, indent + 2)}`)
-        .join("\n")
-    );
-  }
-
-  return String(value);
-}
-
-/**
- * Generic serializer: frontmatter + body → Markdown string with YAML
- * front matter, using the given key ordering.
- */
+// Keep existing key order and metadata. Astro expects unquoted YAML timestamps.
+// Quote multiline strings so whitespace, blank lines and trailing newlines survive.
 function serializeMarkdown(
   frontmatter: Record<string, unknown>,
   body: string,
   keyOrder: string[],
 ): string {
-  // ---- Build ordered key list ----
-  const present = new Set(Object.keys(frontmatter));
-  const ordered: string[] = [];
-
-  for (const key of keyOrder) {
-    if (present.has(key)) {
-      ordered.push(key);
-      present.delete(key);
-    }
+  const fields: Record<string, unknown> = {};
+  for (const key of new Set([...keyOrder, ...Object.keys(frontmatter)])) {
+    const value = frontmatter[key];
+    if (value === undefined || (key !== "status" && (value === null || value === ""))) continue;
+    const dateField = key === "date" || key === "endDate";
+    fields[key] = dateField && typeof value === "string" && calendarDate.safeParse(value).success
+      ? new Date(value)
+      : value;
   }
-  // Append remaining keys alphabetically
-  for (const key of [...present].sort()) {
-    ordered.push(key);
-  }
-
-  // ---- Render YAML lines ----
-  const lines: string[] = [];
-  for (const key of ordered) {
-    const val = frontmatter[key];
-    if (val === undefined || val === null || val === "") continue;
-    lines.push(`${key}: ${yamlValue(val)}`);
-  }
-
-  const yaml = lines.join("\n");
-  const trimmedBody = body.replace(/^\n+/, "");
-  return `---\n${yaml}\n---\n\n${trimmedBody}${trimmedBody.endsWith("\n") ? "" : "\n"}`;
+  const yaml = stringify(fields, {
+    customTags: ["timestamp"],
+    lineWidth: 0,
+    blockQuote: false,
+    doubleQuotedAsJSON: true,
+  });
+  const trimmedBody = body.replace(/^(?:\r?\n)+/, "");
+  return `---\n${yaml}---\n\n${trimmedBody}${trimmedBody.endsWith("\n") ? "" : "\n"}`;
 }
 
 /**

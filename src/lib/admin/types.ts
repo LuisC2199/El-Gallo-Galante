@@ -40,6 +40,7 @@ export interface AuthorSummary {
 export interface IssueSummary {
   slug: string;
   title: string;
+  status?: "draft" | "published";
   date?: string;
   endDate?: string;
   number?: string;
@@ -86,7 +87,7 @@ export interface PostFrontmatter {
   date: string;
   category: PostCategory;
   status?: PostStatus;
-  issue: string;
+  issue?: string;
   author: string;
   traductor?: string;
   excerpt?: string;

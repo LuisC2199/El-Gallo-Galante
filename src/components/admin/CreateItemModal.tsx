@@ -65,7 +65,7 @@ export default function CreateItemModal({
   const [values, setValues] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
     for (const f of fields) {
-      init[f.key] = f.kind === "date" ? new Date().toISOString().slice(0, 10) : "";
+      init[f.key] = f.kind === "date" && f.required ? new Date().toISOString().slice(0, 10) : "";
     }
     return init;
   });
@@ -221,7 +221,7 @@ export function postFields(
       kind: "select", key: "issue", label: "Número",
       options: issues.map((i) => ({
         value: i.slug,
-        label: i.number ? `${i.number} — ${i.title}` : i.title,
+        label: (i.number ? `${i.number} — ${i.title}` : i.title) + (i.status === "draft" ? " (borrador)" : ""),
       })),
     },
     {
@@ -235,15 +235,15 @@ export function postFields(
 export function authorFields(): FieldDef[] {
   return [
     { kind: "text", key: "name", label: "Nombre", required: true, placeholder: "Nombre completo" },
-    { kind: "text", key: "birthYear", label: "Año de nacimiento", placeholder: "ej. 1990" },
-    { kind: "text", key: "birthPlace", label: "Lugar de nacimiento", placeholder: "ej. Guanajuato" },
+    { kind: "text", key: "birthYear", label: "Año de nacimiento", required: true, placeholder: "ej. 1990" },
+    { kind: "text", key: "birthPlace", label: "Lugar de nacimiento", required: true, placeholder: "ej. Guanajuato" },
   ];
 }
 
 export function issueFields(): FieldDef[] {
   return [
     { kind: "text", key: "title", label: "Título", required: true, placeholder: "ej. Año 2 número 3" },
-    { kind: "date", key: "date", label: "Fecha de inicio" },
+    { kind: "date", key: "date", label: "Fecha de inicio", required: true },
     { kind: "date", key: "endDate", label: "Fecha de fin" },
     { kind: "text", key: "number", label: "Número", placeholder: "ej. No. 03" },
     { kind: "text", key: "description", label: "Descripción", placeholder: "Descripción breve" },

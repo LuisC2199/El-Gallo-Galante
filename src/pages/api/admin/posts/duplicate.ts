@@ -4,6 +4,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../../lib/admin/validate-document";
 import {
   getGitHubConfig,
   getFileContent,
@@ -45,12 +46,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // Update title to indicate it's a copy
     const fm = { ...frontmatter };
+    fm.status = "draft";
     fm.title = `${fm.title ?? body.slug} (copy)`;
 
     // Serialize & create
     const fileContent = serializePost(fm as Record<string, unknown>, mdBody);
     const filePath = `${POSTS_DIR}/${newSlug}.md`;
 
+    const error = await validateDocument(cfg, filePath, fileContent);
+    if (error) return error;
     const result = await createTextFile(
       cfg,
       filePath,

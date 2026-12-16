@@ -6,6 +6,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../lib/admin/validate-document";
 import {
   getGitHubConfig,
   getFileContent,
@@ -92,7 +93,8 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     errors.push("at least one condition item is required");
   }
   if (!body.sha) errors.push("sha is required");
-  if (!body.path) errors.push("path is required");
+  if (body.path !== CONTACT_PATH) errors.push("Invalid document path");
+  if (typeof body.body !== "string") errors.push("body must be a string");
 
   if (errors.length > 0) {
     return new Response(JSON.stringify({ error: errors.join("; ") }), {
@@ -106,6 +108,8 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     const cfg = getGitHubConfig(env);
 
     const fileContent = serializeContact(body.frontmatter, body.body ?? "");
+    const error = await validateDocument(cfg, body.path, fileContent);
+    if (error) return error;
     const result = await updateFile(
       cfg,
       body.path,

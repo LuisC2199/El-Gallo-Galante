@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { imageProps } from "../lib/public-image";
 
 const { post, author } = Astro.props as {
   post: CollectionEntry<"posts">;
@@ -38,6 +39,7 @@ const formattedDate = post.data.date.toLocaleDateString("es-ES", {
     <div class="w-full mb-16 md:mb-24">
       <img
         src={post.data.featuredImage}
+        {...imageProps(post.data.featuredImage, "100vw")}
         alt={post.data.title}
         class:list={[
           "w-full h-[50vh] md:h-[70vh] object-cover",

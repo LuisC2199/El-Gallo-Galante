@@ -3,6 +3,7 @@
 // Edits the publication bases and conditions rendered on /contacto.
 // ---------------------------------------------------------------------------
 import { useEffect, useState, useCallback } from "react";
+import { useEditorRevision } from "./useEditorRevision";
 import type { FilePayload, SaveFileRequest, SaveFileResponse } from "../../lib/admin/types";
 import {
   Field,
@@ -162,15 +163,7 @@ export default function ContactEditor({ onDirtyChange }: ContactEditorProps) {
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
   const [showValidation, setShowValidation] = useState(false);
 
-  const [dirty, setDirtyInternal] = useState(false);
-
-  const setDirty = useCallback(
-    (value: boolean) => {
-      setDirtyInternal(value);
-      onDirtyChange?.(value);
-    },
-    [onDirtyChange],
-  );
+  const { dirty, setDirty, revision } = useEditorRevision(onDirtyChange);
 
   const markDirty = useCallback(() => {
     setDirty(true);
@@ -351,6 +344,7 @@ export default function ContactEditor({ onDirtyChange }: ContactEditorProps) {
 
     if (hasErrors(errors)) return;
 
+    const submittedRevision = revision.current;
     setSaving(true);
     setSaveError(null);
     setSaveSuccess(false);
@@ -370,8 +364,9 @@ export default function ContactEditor({ onDirtyChange }: ContactEditorProps) {
       }
 
       const result: SaveFileResponse = await res.json();
-      setFrontmatter(cleaned);
       setSha(result.sha);
+      if (revision.current !== submittedRevision) return;
+      setFrontmatter(cleaned);
       setDirty(false);
       setSaveSuccess(true);
     } catch (err) {
@@ -379,7 +374,7 @@ export default function ContactEditor({ onDirtyChange }: ContactEditorProps) {
     } finally {
       setSaving(false);
     }
-  }, [frontmatter, body, path, sha, setDirty]);
+  }, [frontmatter, body, path, sha, setDirty, revision]);
 
   if (loading) return <LoadingMessage />;
   if (loadError) return <ErrorMessage text={loadError} />;

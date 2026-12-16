@@ -4,6 +4,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../../lib/admin/validate-document";
 import { getGitHubConfig, listFiles, createTextFile } from "../../../../lib/admin/github";
 import { serializePost } from "../../../../lib/admin/serialize";
 import { slugify, uniqueSlug } from "../../../../lib/admin/slugify";
@@ -21,10 +22,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   // --- Validation ---
   const errors: string[] = [];
-  if (!body.title || String(body.title).trim() === "") errors.push("title is required");
-  if (!body.date || String(body.date).trim() === "") errors.push("date is required");
-  if (!body.category || String(body.category).trim() === "") errors.push("category is required");
-  if (!body.author || String(body.author).trim() === "") errors.push("author is required");
+  const title = typeof body?.title === "string" ? body.title.trim() : "";
+  if (!title) errors.push("title is required");
+  if (!body?.date) errors.push("date is required");
+  if (!body?.category) errors.push("category is required");
+  if (!body?.author) errors.push("author is required");
 
   if (errors.length > 0) {
     return jsonError(errors.join("; "), 422);
@@ -35,7 +37,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const cfg = getGitHubConfig(env);
 
     // --- Generate unique slug ---
-    const baseSlug = slugify(String(body.title));
+    const baseSlug = slugify(title);
     if (!baseSlug) return jsonError("Could not generate slug from title", 422);
 
     const existing = await listFiles(cfg, POSTS_DIR);
@@ -44,19 +46,26 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // --- Build frontmatter ---
     const frontmatter: Record<string, unknown> = {
-      title: String(body.title).trim(),
-      date: String(body.date),
-      category: String(body.category),
+      title,
+      date: body.date,
+      category: body.category,
       status: "draft",
-      issue: body.issue ? String(body.issue) : undefined,
-      author: String(body.author),
-      traductor: body.traductor ? String(body.traductor) : undefined,
+      issue: body.issue,
+      author: body.author,
+      traductor: body.traductor,
+      excerpt: body.excerpt,
+      presentacion: body.presentacion,
+      coverImage: body.coverImage,
+      featuredImage: body.featuredImage,
+      imagePosition: body.imagePosition,
     };
 
     // --- Serialize & create ---
     const content = serializePost(frontmatter, "");
     const filePath = `${POSTS_DIR}/${slug}.md`;
 
+    const error = await validateDocument(cfg, filePath, content);
+    if (error) return error;
     const result = await createTextFile(
       cfg,
       filePath,

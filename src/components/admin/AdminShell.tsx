@@ -39,11 +39,14 @@ export default function AdminShell() {
       .then((r) => (r.ok ? r.json() : []))
       .then((d: AuthorSummary[]) => setAuthors(d))
       .catch(() => {});
+  }, [refreshAuthors]);
+
+  useEffect(() => {
     fetch("/api/admin/issues")
       .then((r) => (r.ok ? r.json() : []))
       .then((d: IssueSummary[]) => setIssues(d))
       .catch(() => {});
-  }, [refreshAuthors, refreshIssues]);
+  }, [refreshIssues]);
 
   const { setDirty, confirmNavigation } = useUnsavedChanges();
 
@@ -124,13 +127,13 @@ export default function AdminShell() {
 
   const handleDuplicated = useCallback(
     (collection: "posts" | "authors" | "issues", newSlug: string) => {
-      setDirty(false);
-      setSelectedSlug(newSlug);
+      // Duplication copies the stored file. Guard navigation away from local edits.
+      handleSlugSelect(newSlug);
       if (collection === "posts") setRefreshPosts((n) => n + 1);
       else if (collection === "authors") setRefreshAuthors((n) => n + 1);
       else if (collection === "issues") setRefreshIssues((n) => n + 1);
     },
-    [setDirty],
+    [handleSlugSelect],
   );
 
   return (
@@ -211,6 +214,7 @@ export default function AdminShell() {
               <IssueEditor
                 key={selectedSlug}
                 slug={selectedSlug}
+                onSaved={() => setRefreshIssues((n) => n + 1)}
                 onDirtyChange={handleDirtyChange}
                 onDelete={() => handleDeleted("issues")}
                 onDuplicate={(s) => handleDuplicated("issues", s)}

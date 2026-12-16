@@ -1,9 +1,11 @@
 ---
 import Shell from "../../layouts/Shell.astro";
-import { getCollection, type CollectionEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { getPublishedIssues } from "../../lib/public-content";
+import { imageProps } from "../../lib/public-image";
 import { formatIssueDate } from "../../lib/format-issue-date";
 
-const issues: CollectionEntry<"issues">[] = await getCollection("issues");
+const issues = await getPublishedIssues();
 
 const sortedIssues: CollectionEntry<"issues">[] = issues
   .slice()
@@ -46,6 +48,7 @@ const sortedIssues: CollectionEntry<"issues">[] = issues
           {issue.data.coverImage && (
             <img
               src={issue.data.coverImage}
+              {...imageProps(issue.data.coverImage, "(min-width: 944px) 896px, calc(100vw - 48px)")}
               alt={issue.data.title}
               class="absolute inset-0 z-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
               loading="lazy"

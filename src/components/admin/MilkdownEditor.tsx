@@ -8,10 +8,9 @@
 // ---------------------------------------------------------------------------
 
 import { useRef, useCallback, Component, type ReactNode } from "react";
-import { Editor, defaultValueCtx, rootCtx, type KeymapItem } from "@milkdown/kit/core";
+import { Editor, defaultValueCtx, rootCtx, serializerCtx, type KeymapItem } from "@milkdown/kit/core";
 import { commonmark } from "@milkdown/kit/preset/commonmark";
 import { history } from "@milkdown/kit/plugin/history";
-import { listener, listenerCtx } from "@milkdown/kit/plugin/listener";
 import { indent } from "@milkdown/kit/plugin/indent";
 import { trailing } from "@milkdown/kit/plugin/trailing";
 import { Plugin } from "@milkdown/prose/state";
@@ -182,28 +181,27 @@ function MilkdownInner({ initialValue, onChange }: InnerProps) {
               value: { type: "doc", content: [{ type: "paragraph" }] },
             });
           }
-
-          // Wire up the markdown listener
-          ctx
-            .get(listenerCtx)
-            .markdownUpdated((_ctx, markdown, prevMarkdown) => {
-              const cleanMarkdown = sanitizeEditorMarkdown(markdown);
-              if (cleanMarkdown !== prevMarkdown) {
-                onChangeRef.current(cleanMarkdown);
-              }
-            });
         })
         .use(commonmark)
         .use(textAlignPlugins)
         .use(inlineSizePlugins)
-        .use(listener)
+        // Milkdown's markdownUpdated listener waits 200 ms. A save or restore
+        // can happen during that delay, so sync changes with the document view.
+        .use($prose((ctx) => new Plugin({
+          view: () => ({
+            update(view, previous) {
+              const { doc } = view.state;
+              if (doc.eq(previous.doc)) return;
+              onChangeRef.current(sanitizeEditorMarkdown(ctx.get(serializerCtx)(doc)));
+            },
+          }),
+        })))
         .use(history)
         .use(indent)
         .use(poetryPasteCleanup)
         .use(trailing)
         .use(enterAsParagraph),
-    // Only recreate editor if the initial value identity changes
-    // (parent should key this component on slug so it remounts entirely).
+    // Parent remounts on document switches and successful restores only.
     [],
   );
 

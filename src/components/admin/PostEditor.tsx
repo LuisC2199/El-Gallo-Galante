@@ -2,6 +2,7 @@
 // Admin – editable post editor (frontmatter form + body textarea)
 // ---------------------------------------------------------------------------
 import { useEffect, useState, useCallback, lazy, Suspense } from "react";
+import { useEditorRevision } from "./useEditorRevision";
 import type {
   FilePayload,
   PostCategory,
@@ -68,6 +69,8 @@ interface ValidationErrors {
   title?: string;
   date?: string;
   category?: string;
+  author?: string;
+  issue?: string;
 }
 
 function validate(fm: Record<string, unknown>): ValidationErrors {
@@ -75,6 +78,8 @@ function validate(fm: Record<string, unknown>): ValidationErrors {
   if (!fm.title || String(fm.title).trim() === "") errors.title = "El título es obligatorio";
   if (!fm.date || String(fm.date).trim() === "") errors.date = "La fecha es obligatoria";
   if (!fm.category || String(fm.category).trim() === "") errors.category = "La categoría es obligatoria";
+  if (!fm.author) errors.author = "El autor es obligatorio";
+  if (fm.status !== "draft" && !fm.issue) errors.issue = "Selecciona un número o guarda como borrador";
   return errors;
 }
 
@@ -105,15 +110,8 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
   const [showValidation, setShowValidation] = useState(false);
 
   // Dirty tracking
-  const [dirty, setDirtyInternal] = useState(false);
-
-  const setDirty = useCallback(
-    (value: boolean) => {
-      setDirtyInternal(value);
-      onDirtyChange?.(value);
-    },
-    [onDirtyChange],
-  );
+  const { dirty, setDirty, revision } = useEditorRevision(onDirtyChange);
+  const [restoreVersion, setRestoreVersion] = useState(0);
 
   // Relation data for pickers
   const [authors, setAuthors] = useState<AuthorSummary[]>([]);
@@ -184,14 +182,14 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
         return next;
       });
     }
-  }, [showValidation]);
+  }, [showValidation, setDirty]);
 
   const updateBody = useCallback((value: string) => {
     setBody(value);
     setDirty(true);
     setSaveSuccess(false);
     setSaveError(null);
-  }, []);
+  }, [setDirty]);
 
   // ---- Save ----
   const handleSave = useCallback(async () => {
@@ -201,6 +199,7 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
 
     if (hasErrors(errors)) return;
 
+    const submittedRevision = revision.current;
     setSaving(true);
     setSaveError(null);
     setSaveSuccess(false);
@@ -226,6 +225,7 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
 
       const result: SavePostResponse = await res.json();
       setSha(result.sha);
+      if (revision.current !== submittedRevision) return;
       setDirty(false);
       setSaveSuccess(true);
     } catch (err) {
@@ -233,7 +233,7 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
     } finally {
       setSaving(false);
     }
-  }, [frontmatter, body, path, sha, slug]);
+  }, [frontmatter, body, path, sha, slug, setDirty, revision]);
 
   // ---- Delete ----
   const handleDelete = useCallback(async () => {
@@ -426,27 +426,27 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
           </Field>
 
           {/* Issue */}
-          <Field label="Número">
+          <Field label="Número" error={showValidation ? validationErrors.issue : undefined}>
             <select
               value={String(fm.issue ?? "")}
               onChange={(e) => updateField("issue", e.target.value || undefined)}
-              className={fieldClass()}
+              className={fieldClass(showValidation && !!validationErrors.issue)}
             >
               <option value="">— ninguno —</option>
               {issues.map((i) => (
                 <option key={i.slug} value={i.slug}>
-                  {i.number ? `${i.number} — ` : ""}{i.title}
+                  {i.number ? `${i.number} — ` : ""}{i.title}{i.status === "draft" && " (borrador)"}
                 </option>
               ))}
             </select>
           </Field>
 
           {/* Author (slug) */}
-          <Field label="Autor">
+          <Field label="Autor" error={showValidation ? validationErrors.author : undefined}>
             <select
               value={String(fm.author ?? "")}
               onChange={(e) => updateField("author", e.target.value)}
-              className={fieldClass()}
+              className={fieldClass(showValidation && !!validationErrors.author)}
             >
               <option value="">— seleccionar —</option>
               {authors.map((a) => (
@@ -556,7 +556,7 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
               </div>
             }
           >
-            <MilkdownEditor value={body} onChange={updateBody} />
+            <MilkdownEditor key={restoreVersion} value={body} onChange={updateBody} />
           </Suspense>
         </section>
       </div>
@@ -585,7 +585,9 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
           onRestore={(result: RestoreResponse) => {
             setFrontmatter(result.frontmatter);
             setBody(result.body);
+            setRestoreVersion((version) => version + 1);
             setSha(result.sha);
+            setSaveError(null);
             setDirty(false);
             setSaveSuccess(false);
             setShowHistory(false);

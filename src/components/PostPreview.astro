@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { imageProps } from "../lib/public-image";
 
 const { post, authorName, authorSlug } = Astro.props as {
   post: CollectionEntry<"posts">;
@@ -19,6 +20,7 @@ const categorySlug = post.data.category
   {post.data.coverImage && (
     <img
       src={post.data.coverImage}
+      {...imageProps(post.data.coverImage, "(min-width: 1152px) 1104px, calc(100vw - 48px)")}
       alt={post.data.title}
       class:list={[
         "absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700",

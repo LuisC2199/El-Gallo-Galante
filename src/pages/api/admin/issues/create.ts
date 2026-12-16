@@ -4,6 +4,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../../lib/admin/validate-document";
 import { getGitHubConfig, listFiles, createTextFile } from "../../../../lib/admin/github";
 import { serializeIssue } from "../../../../lib/admin/serialize";
 import { slugify, uniqueSlug } from "../../../../lib/admin/slugify";
@@ -20,7 +21,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // --- Validation ---
-  if (!body.title || String(body.title).trim() === "") {
+  if (typeof body?.title !== "string" || !body.title.trim()) {
     return jsonError("title is required", 422);
   }
 
@@ -29,7 +30,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const cfg = getGitHubConfig(env);
 
     // --- Generate unique slug ---
-    const baseSlug = slugify(String(body.title));
+    const baseSlug = slugify(body.title);
     if (!baseSlug) return jsonError("Could not generate slug from title", 422);
 
     const existing = await listFiles(cfg, ISSUES_DIR);
@@ -38,16 +39,22 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // --- Build frontmatter ---
     const frontmatter: Record<string, unknown> = {
-      title: String(body.title).trim(),
-      date: body.date ? String(body.date) : undefined,
-      number: body.number ? String(body.number) : undefined,
-      description: body.description ? String(body.description) : undefined,
+      title: body.title.trim(),
+      status: "draft",
+      date: body.date,
+      endDate: body.endDate,
+      number: body.number,
+      description: body.description,
+      coverImage: body.coverImage,
+      featuredPostSlugs: body.featuredPostSlugs,
     };
 
     // --- Serialize & create ---
     const content = serializeIssue(frontmatter, "");
     const filePath = `${ISSUES_DIR}/${slug}.md`;
 
+    const error = await validateDocument(cfg, filePath, content);
+    if (error) return error;
     const result = await createTextFile(
       cfg,
       filePath,

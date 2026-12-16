@@ -2,6 +2,7 @@
 import Shell from "../../layouts/Shell.astro";
 import PostPreview from "../../components/PostPreview.astro";
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { getPublishedPosts } from "../../lib/public-content";
 import AuthorAvatar from "../../components/AuthorAvatar.astro";
 
 export async function getStaticPaths() {
@@ -14,9 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { author } = Astro.props as { author: CollectionEntry<"authors"> };
-const posts: CollectionEntry<"posts">[] = await getCollection("posts",
-  (p: CollectionEntry<"posts">) => (p.data.status ?? "published") === "published",
-);
+const posts = await getPublishedPosts();
 const { Content } = await author.render();
 
 const writtenWithAuthors: { post: CollectionEntry<"posts">; authorEntry: CollectionEntry<"authors"> }[] =

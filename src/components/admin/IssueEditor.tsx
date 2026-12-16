@@ -2,6 +2,7 @@
 // Admin – Issue editor (frontmatter form + editorial body)
 // ---------------------------------------------------------------------------
 import { useEffect, useState, useCallback, lazy, Suspense } from "react";
+import { useEditorRevision } from "./useEditorRevision";
 import type {
   FilePayload,
   SavePostResponse,
@@ -27,6 +28,7 @@ const MilkdownEditor = lazy(() => import("./MilkdownEditor"));
 
 interface IssueEditorProps {
   slug: string;
+  onSaved?: () => void;
   onDirtyChange?: (dirty: boolean) => void;
   onDelete?: () => void;
   onDuplicate?: (newSlug: string) => void;
@@ -52,7 +54,7 @@ function hasErrors(v: ValidationErrors): boolean {
 
 // ---- Component ----
 
-export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate }: IssueEditorProps) {
+export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate, onSaved }: IssueEditorProps) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -68,14 +70,8 @@ export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
   const [showValidation, setShowValidation] = useState(false);
 
-  const [dirty, setDirtyInternal] = useState(false);
-  const setDirty = useCallback(
-    (value: boolean) => {
-      setDirtyInternal(value);
-      onDirtyChange?.(value);
-    },
-    [onDirtyChange],
-  );
+  const { dirty, setDirty, revision } = useEditorRevision(onDirtyChange);
+  const [restoreVersion, setRestoreVersion] = useState(0);
 
   // Actions state
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -209,6 +205,7 @@ export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate
 
     if (hasErrors(errors)) return;
 
+    const submittedRevision = revision.current;
     setSaving(true);
     setSaveError(null);
     setSaveSuccess(false);
@@ -227,6 +224,8 @@ export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate
 
       const result: SavePostResponse = await res.json();
       setSha(result.sha);
+      onSaved?.();
+      if (revision.current !== submittedRevision) return;
       setDirty(false);
       setSaveSuccess(true);
     } catch (err) {
@@ -234,7 +233,7 @@ export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate
     } finally {
       setSaving(false);
     }
-  }, [frontmatter, body, path, sha, slug, setDirty]);
+  }, [frontmatter, body, path, sha, slug, setDirty, revision, onSaved]);
 
   // ---- Delete ----
   const handleDelete = useCallback(async () => {
@@ -344,6 +343,17 @@ export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate
                 onChange={(e) => updateField("title", e.target.value)}
                 className={fieldClass(showValidation && !!validationErrors.title)}
               />
+            </Field>
+
+            <Field label="Estado" hint="Los números en borrador y sus textos no se muestran en la revista.">
+              <select
+                value={String(fm.status ?? "published")}
+                onChange={(e) => updateField("status", e.target.value)}
+                className={fieldClass()}
+              >
+                <option value="draft">Borrador</option>
+                <option value="published">Publicado</option>
+              </select>
             </Field>
 
             <div className="grid grid-cols-3 gap-4">
@@ -498,6 +508,7 @@ export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate
               }
             >
               <MilkdownEditor
+                key={restoreVersion}
                 value={body}
                 onChange={updateBody}
                 imageTarget="covers"
@@ -529,7 +540,10 @@ export default function IssueEditor({ slug, onDirtyChange, onDelete, onDuplicate
           onRestore={(result: RestoreResponse) => {
             setFrontmatter(result.frontmatter);
             setBody(result.body);
+            setRestoreVersion((version) => version + 1);
             setSha(result.sha);
+            onSaved?.();
+            setSaveError(null);
             setDirty(false);
             setSaveSuccess(false);
             setShowHistory(false);

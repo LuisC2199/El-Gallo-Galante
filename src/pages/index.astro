@@ -1,9 +1,11 @@
 ---
 import Shell from "../layouts/Shell.astro";
-import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
+import { getPublishedIssues, getPublishedPosts } from "../lib/public-content";
+import { imageProps } from "../lib/public-image";
 import { formatIssueDate } from "../lib/format-issue-date";
 
-const issues: CollectionEntry<"issues">[] = await getCollection("issues");
+const issues = await getPublishedIssues();
 
 const latestIssue: CollectionEntry<"issues"> | undefined = issues
   .slice()
@@ -12,9 +14,7 @@ const latestIssue: CollectionEntry<"issues"> | undefined = issues
       b.data.date.valueOf() - a.data.date.valueOf()
   )[0];
 
-const posts: CollectionEntry<"posts">[] = await getCollection("posts",
-  (p: CollectionEntry<"posts">) => (p.data.status ?? "published") === "published",
-);
+const posts = await getPublishedPosts();
 
 // Get featured posts from featuredPostSlugs in order.
 // Stale slugs are skipped so an editorial typo does not break the build.
@@ -185,9 +185,11 @@ const featuredWorksWithAuthors: { post: CollectionEntry<"posts">; author: Collec
                         {post.data.coverImage && (
                           <img
                             src={post.data.coverImage}
+                            {...imageProps(post.data.coverImage, "(min-width: 768px) 320px, 240px")}
                             alt={post.data.title}
                             class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                            loading="lazy"
+                            loading={index === 0 ? "eager" : "lazy"}
+                            fetchpriority={index === 0 ? "high" : "auto"}
                           />
                         )}
 
@@ -243,6 +245,8 @@ const featuredWorksWithAuthors: { post: CollectionEntry<"posts">; author: Collec
                   <div class="relative h-[300px] md:h-[350px] overflow-hidden">
                     <img
                       src={post.data.coverImage}
+                      {...imageProps(post.data.coverImage, "(min-width: 1024px) 400px, calc(100vw - 48px)")}
+                      loading="lazy"
                       alt={post.data.title}
                       class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                     />
@@ -289,6 +293,8 @@ const featuredWorksWithAuthors: { post: CollectionEntry<"posts">; author: Collec
               <div class="order-2 lg:order-1">
                 <img
                   src={latestIssue.data.coverImage}
+                  {...imageProps(latestIssue.data.coverImage, "(min-width: 1024px) 512px, calc(100vw - 48px)")}
+                  loading="lazy"
                   alt={latestIssue.data.title}
                   class="w-full h-auto shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
                 />

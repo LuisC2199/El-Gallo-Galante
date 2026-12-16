@@ -1,13 +1,12 @@
 ---
 import Shell from "../../layouts/Shell.astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
-import { getEntry, getCollection, type CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
+import { getPublishedPosts } from "../../lib/public-content";
 import AuthorAvatar from "../../components/AuthorAvatar.astro";
 
 export async function getStaticPaths() {
-  const posts: CollectionEntry<"posts">[] = await getCollection("posts",
-    (p: CollectionEntry<"posts">) => (p.data.status ?? "published") === "published",
-  );
+  const posts = await getPublishedPosts();
   return posts.map((post: CollectionEntry<"posts">) => ({
     params: { slug: post.slug },
     props: { post },

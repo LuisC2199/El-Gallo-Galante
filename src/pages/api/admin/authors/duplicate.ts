@@ -4,6 +4,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../../lib/admin/validate-document";
 import {
   getGitHubConfig,
   getFileContent,
@@ -51,6 +52,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const fileContent = serializeAuthor(fm as Record<string, unknown>, mdBody);
     const filePath = `${AUTHORS_DIR}/${newSlug}.md`;
 
+    const error = await validateDocument(cfg, filePath, fileContent);
+    if (error) return error;
     const result = await createTextFile(
       cfg,
       filePath,

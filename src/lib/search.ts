@@ -1,4 +1,5 @@
-import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
+import { getPublishedPosts } from "./public-content";
 
 /** Lowercase + strip diacritics for accent-insensitive matching */
 export function normalizeText(str: string): string {
@@ -18,10 +19,7 @@ export async function searchPosts(query: string): Promise<PostWithAuthor[]> {
   const q = normalizeText(query.trim());
   if (!q) return [];
 
-  const allPosts = await getCollection(
-    "posts",
-    (p) => (p.data.status ?? "published") === "published",
-  );
+  const allPosts = await getPublishedPosts();
 
   // Resolve all authors in parallel so we can match against author names too
   const postsWithAuthors = await Promise.all(

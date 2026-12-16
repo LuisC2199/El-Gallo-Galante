@@ -9,12 +9,11 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../../lib/admin/validate-document";
 import {
   getGitHubConfig,
   getFileAtCommit,
   updateFile,
-  getFileContent,
-  decodeContent,
 } from "../../../../lib/admin/github";
 import type { RestoreResponse } from "../../../../lib/admin/types";
 import { parseMarkdown } from "../../../../lib/admin/frontmatter";
@@ -60,13 +59,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
     // Fetch the historical content
     const historicalContent = await getFileAtCommit(cfg, filePath, commitSha);
 
+    const error = await validateDocument(cfg, filePath, historicalContent);
+    if (error) return error;
+    const { data, content } = parseMarkdown(historicalContent);
+
     // Write it back as a new commit
     const shortSha = commitSha.slice(0, 8);
     const message = `Restore ${collection}/${slug} to version ${shortSha}`;
     const result = await updateFile(cfg, filePath, historicalContent, sha, message);
-
-    // Parse for the response so the editor can reload
-    const { data, content } = parseMarkdown(historicalContent);
 
     const response: RestoreResponse = {
       sha: result.content.sha,

@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import { remarkAlignPublic } from './src/lib/remark-align-public.mjs';
+import { publicImages } from './scripts/public-images.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,7 +20,7 @@ export default defineConfig({
     remarkPlugins: [remarkAlignPublic],
   },
 
-  integrations: [react()],
+  integrations: [react(), publicImages()],
   // This app does not use Astro sessions; use in-memory storage so the
   // Cloudflare adapter does not require a SESSION KV namespace.
   session: {

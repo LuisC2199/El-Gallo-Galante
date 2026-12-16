@@ -1,11 +1,13 @@
 ---
 import Shell from "../../layouts/Shell.astro";
 import PostPreview from "../../components/PostPreview.astro";
-import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
+import { getPublishedIssues, getPublishedPosts } from "../../lib/public-content";
+import { imageProps } from "../../lib/public-image";
 import { formatIssueDate } from "../../lib/format-issue-date";
 
 export async function getStaticPaths() {
-  const issues: CollectionEntry<"issues">[] = await getCollection("issues");
+  const issues = await getPublishedIssues();
 
   return issues.map((issue: CollectionEntry<"issues">) => ({
     params: { slug: issue.id.replace(/\.md$/, '') },
@@ -22,9 +24,7 @@ const hasExpandableIssueText = Boolean(
 const { Content: IssueContent } = await issue.render();
 
 // Load all posts and filter to this issue
-const allPosts: CollectionEntry<"posts">[] = await getCollection("posts",
-  (p: CollectionEntry<"posts">) => (p.data.status ?? "published") === "published",
-);
+const allPosts = await getPublishedPosts();
 
 // Use issue slug (without .md extension) to match posts
 const issueSlug = issue.id.replace(/\.md$/, '');
@@ -72,6 +72,7 @@ const categoryGroups = Array.from(postsByCategory, ([category, posts]) => ({
         <div class="mb-10 max-w-xl mx-auto">
           <img
             src={issue.data.coverImage}
+            {...imageProps(issue.data.coverImage, "(min-width: 624px) 576px, calc(100vw - 48px)")}
             alt={issue.data.title}
             class="w-full h-auto rounded-lg shadow-lg grayscale hover:grayscale-0 transition-all duration-700"
             loading="eager"

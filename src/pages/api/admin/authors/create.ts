@@ -4,6 +4,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../../lib/admin/validate-document";
 import { getGitHubConfig, listFiles, createTextFile } from "../../../../lib/admin/github";
 import { serializeAuthor } from "../../../../lib/admin/serialize";
 import { slugify, uniqueSlug } from "../../../../lib/admin/slugify";
@@ -20,7 +21,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // --- Validation ---
-  if (!body.name || String(body.name).trim() === "") {
+  if (typeof body?.name !== "string" || !body.name.trim()) {
     return jsonError("name is required", 422);
   }
 
@@ -29,7 +30,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const cfg = getGitHubConfig(env);
 
     // --- Generate unique slug ---
-    const baseSlug = slugify(String(body.name));
+    const baseSlug = slugify(body.name);
     if (!baseSlug) return jsonError("Could not generate slug from name", 422);
 
     const existing = await listFiles(cfg, AUTHORS_DIR);
@@ -38,15 +39,20 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // --- Build frontmatter ---
     const frontmatter: Record<string, unknown> = {
-      name: String(body.name).trim(),
-      birthYear: body.birthYear ? String(body.birthYear) : undefined,
-      birthPlace: body.birthPlace ? String(body.birthPlace) : undefined,
+      name: body.name.trim(),
+      birthYear: body.birthYear,
+      birthPlace: body.birthPlace,
+      gender: body.gender,
+      photo: body.photo,
+      social: body.social,
     };
 
     // --- Serialize & create ---
     const content = serializeAuthor(frontmatter, "");
     const filePath = `${AUTHORS_DIR}/${slug}.md`;
 
+    const error = await validateDocument(cfg, filePath, content);
+    if (error) return error;
     const result = await createTextFile(
       cfg,
       filePath,

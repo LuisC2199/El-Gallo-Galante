@@ -7,6 +7,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validateDocument } from "../../../../lib/admin/validate-document";
 import { getGitHubConfig, getFileContent, decodeContent, updateFile, deleteFile } from "../../../../lib/admin/github";
 import { serializePost } from "../../../../lib/admin/serialize";
 import type { FilePayload, SavePostRequest, SavePostResponse } from "../../../../lib/admin/types";
@@ -88,7 +89,8 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
   if (!body.frontmatter?.date) errors.push("date is required");
   if (!body.frontmatter?.category) errors.push("category is required");
   if (!body.sha) errors.push("sha is required");
-  if (!body.path) errors.push("path is required");
+  if (body.path !== `${POSTS_DIR}/${slug}.md`) errors.push("Invalid document path");
+  if (typeof body.body !== "string") errors.push("body must be a string");
 
   if (errors.length > 0) {
     return new Response(JSON.stringify({ error: errors.join("; ") }), {
@@ -102,6 +104,8 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
     const cfg = getGitHubConfig(env);
 
     const fileContent = serializePost(body.frontmatter, body.body);
+    const error = await validateDocument(cfg, body.path, fileContent);
+    if (error) return error;
     const commitMessage = `admin: update ${slug}`;
 
     const result = await updateFile(

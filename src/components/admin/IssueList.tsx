@@ -151,6 +151,7 @@ export default function IssueList({ selectedSlug, onSelect, refreshKey = 0, onNe
               >
                 <p className="text-sm font-medium text-stone-800 truncate">
                   {i.number ? `${i.number} — ` : ""}{i.title}
+                  {i.status === "draft" && " (borrador)"}
                 </p>
                 {i.date && (
                   <p className="text-xs text-stone-400 mt-0.5">

@@ -4,6 +4,7 @@
 // but targets the single file src/content/preamble/preamble.md.
 // ---------------------------------------------------------------------------
 import { useEffect, useState, useCallback, lazy, Suspense } from "react";
+import { useEditorRevision } from "./useEditorRevision";
 import type { FilePayload, SavePostRequest, SavePostResponse } from "../../lib/admin/types";
 import {
   Field,
@@ -36,15 +37,7 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   // Dirty tracking
-  const [dirty, setDirtyInternal] = useState(false);
-
-  const setDirty = useCallback(
-    (value: boolean) => {
-      setDirtyInternal(value);
-      onDirtyChange?.(value);
-    },
-    [onDirtyChange],
-  );
+  const { dirty, setDirty, revision } = useEditorRevision(onDirtyChange);
 
   // ---- Load preamble ----
   useEffect(() => {
@@ -89,7 +82,7 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
     setDirty(true);
     setSaveSuccess(false);
     setSaveError(null);
-  }, []);
+  }, [setDirty]);
 
   const updateBody = useCallback(
     (value: string) => {
@@ -98,7 +91,7 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
       setSaveSuccess(false);
       setSaveError(null);
     },
-    [],
+    [setDirty],
   );
 
   // ---- Save ----
@@ -108,6 +101,7 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
       return;
     }
 
+    const submittedRevision = revision.current;
     setSaving(true);
     setSaveError(null);
     setSaveSuccess(false);
@@ -128,6 +122,7 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
 
       const result: SavePostResponse = await res.json();
       setSha(result.sha);
+      if (revision.current !== submittedRevision) return;
       setDirty(false);
       setSaveSuccess(true);
     } catch (err) {
@@ -135,7 +130,7 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
     } finally {
       setSaving(false);
     }
-  }, [frontmatter, body, path, sha]);
+  }, [frontmatter, body, path, sha, setDirty, revision]);
 
   // ---- Render ----
   const fm = frontmatter;
@@ -187,7 +182,6 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
               }
             >
               <MilkdownEditor
-                key={sha}
                 value={body}
                 onChange={updateBody}
               />

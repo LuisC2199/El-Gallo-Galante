@@ -2,6 +2,7 @@
 // Admin – Author editor (frontmatter form + biography body)
 // ---------------------------------------------------------------------------
 import { useEffect, useState, useCallback } from "react";
+import { useEditorRevision } from "./useEditorRevision";
 import type { FilePayload, SavePostResponse, CreateItemResponse, RestoreResponse } from "../../lib/admin/types";
 import ImageUploadField from "./ImageUploadField";
 import ConfirmDialog from "./ConfirmDialog";
@@ -27,11 +28,15 @@ interface AuthorEditorProps {
 
 interface ValidationErrors {
   name?: string;
+  birthYear?: string;
+  birthPlace?: string;
 }
 
 function validate(fm: Record<string, unknown>): ValidationErrors {
   const errors: ValidationErrors = {};
   if (!fm.name || String(fm.name).trim() === "") errors.name = "Name is required";
+  if (!String(fm.birthYear ?? "").trim()) errors.birthYear = "El año de nacimiento es obligatorio";
+  if (!String(fm.birthPlace ?? "").trim()) errors.birthPlace = "El lugar de nacimiento es obligatorio";
   return errors;
 }
 
@@ -57,14 +62,7 @@ export default function AuthorEditor({ slug, onDirtyChange, onDelete, onDuplicat
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
   const [showValidation, setShowValidation] = useState(false);
 
-  const [dirty, setDirtyInternal] = useState(false);
-  const setDirty = useCallback(
-    (value: boolean) => {
-      setDirtyInternal(value);
-      onDirtyChange?.(value);
-    },
-    [onDirtyChange],
-  );
+  const { dirty, setDirty, revision } = useEditorRevision(onDirtyChange);
 
   // Actions state
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -152,6 +150,7 @@ export default function AuthorEditor({ slug, onDirtyChange, onDelete, onDuplicat
 
     if (hasErrors(errors)) return;
 
+    const submittedRevision = revision.current;
     setSaving(true);
     setSaveError(null);
     setSaveSuccess(false);
@@ -170,6 +169,7 @@ export default function AuthorEditor({ slug, onDirtyChange, onDelete, onDuplicat
 
       const result: SavePostResponse = await res.json();
       setSha(result.sha);
+      if (revision.current !== submittedRevision) return;
       setDirty(false);
       setSaveSuccess(true);
     } catch (err) {
@@ -177,7 +177,7 @@ export default function AuthorEditor({ slug, onDirtyChange, onDelete, onDuplicat
     } finally {
       setSaving(false);
     }
-  }, [frontmatter, body, path, sha, slug, setDirty]);
+  }, [frontmatter, body, path, sha, slug, setDirty, revision]);
 
   // ---- Delete ----
   const handleDelete = useCallback(async () => {
@@ -291,23 +291,23 @@ export default function AuthorEditor({ slug, onDirtyChange, onDelete, onDuplicat
             </Field>
 
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Año de nacimiento" hint="Opcional año de defunción en mismo campo">
+              <Field label="Año de nacimiento" hint="Opcional año de defunción en mismo campo" error={showValidation ? validationErrors.birthYear : undefined}>
                 <input
                   type="text"
                   value={String(fm.birthYear ?? "")}
                   onChange={(e) => updateField("birthYear", e.target.value || undefined)}
                   placeholder="e.g. 1986"
-                  className={fieldClass()}
+                  className={fieldClass(showValidation && !!validationErrors.birthYear)}
                 />
               </Field>
 
-              <Field label="Lugar de nacimiento">
+              <Field label="Lugar de nacimiento" error={showValidation ? validationErrors.birthPlace : undefined}>
                 <input
                   type="text"
                   value={String(fm.birthPlace ?? "")}
                   onChange={(e) => updateField("birthPlace", e.target.value || undefined)}
                   placeholder="e.g. Jalisco"
-                  className={fieldClass()}
+                  className={fieldClass(showValidation && !!validationErrors.birthPlace)}
                 />
               </Field>
             </div>

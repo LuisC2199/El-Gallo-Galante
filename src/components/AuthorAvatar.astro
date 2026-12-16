@@ -1,4 +1,5 @@
 ---
+import { imageProps } from "../lib/public-image";
 type Size = "sm" | "md" | "lg";
 
 const {
@@ -36,6 +37,7 @@ const text = sizeMap[size].text;
 {photoUrl ? (
   <img
     src={photoUrl}
+    {...imageProps(photoUrl, size === "lg" ? "160px" : "100px")}
     alt={name}
     class={`${box} rounded-full object-cover grayscale author-photo ${className}`}
     loading="lazy"
