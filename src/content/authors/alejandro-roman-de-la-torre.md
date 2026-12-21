@@ -3,6 +3,7 @@ name: Alejandro Román de la Torre
 birthYear: "1998"
 birthPlace: Aguascalientes
 photo: /authors/alejandroroman.jpg
+gender: true
 social:
   instagram: ttps://www.instagram.com/ekmixi/
   facebook: https://www.facebook.com/ekmixi
