@@ -3,6 +3,7 @@ name: Andrés L. Benítez
 birthYear: "2000"
 birthPlace: Guerrero
 photo: /authors/andresunnamed.jpg
+gender: true
 social:
   instagram: instagram.com/histori.andy
 ---
