@@ -5,6 +5,8 @@ category: Poesía
 status: draft
 issue: ano-1-numero-2
 author: andres-belmoro
+presentacion:
+  dropCapMode: none
 coverImage: /posts/andresbelmoro-2.jpg
 ---
 
