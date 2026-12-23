@@ -1,5 +1,5 @@
 ---
-title: Carta a Virgina Woolf
+title: Carta a Virginia Woolf
 date: 2026-12-27
 category: Epistolario
 status: draft
