@@ -5,6 +5,8 @@ category: Poesía
 status: draft
 issue: ano-1-numero-2
 author: ximena-cobos-cruz
+presentacion:
+  dropCapMode: none
 coverImage: /posts/ximena-cobos-1-2.jpg
 ---
 
