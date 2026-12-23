@@ -10,9 +10,7 @@ presentacion:
 coverImage: /posts/casa-bolano.jpg
 ---
 
-:::align-right:::Cuévano, a 29 de octubre del 2026
-
-:::align-right::: 
+:::align-right:::Cuévano, a 29 de octubre del 2026 
 
 :::align-justify:::Estimado Betito:
 
@@ -30,12 +28,7 @@ coverImage: /posts/casa-bolano.jpg
 
 :::align-right:::Octavio Guerrero
 
-```
-
-```
-
 <figure class="image-block align-center">
   <img src="/posts/bolano.jpeg" />
   <figcaption class="caption">Fotografía de Margarita Caballero</figcaption>
 </figure>
-
