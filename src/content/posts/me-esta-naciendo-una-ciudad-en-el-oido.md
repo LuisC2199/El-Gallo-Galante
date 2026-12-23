@@ -12,9 +12,9 @@ coverImage: /posts/omarbaca-2.jpg
 
 Me está naciendo una ciudad en el oído\
              Sus músculos subterráneos\
-crecen y se abren para recibir        tiempos\
-                                                                   borrones\
-                                                                          disonancias
+crecen y se abren para recibir      tiempos\
+                                                                     borrones\
+                                                                             disonancias
 
                             Todas las canciones cargan cicatrices
 
