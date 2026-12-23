@@ -10,11 +10,9 @@ presentacion:
 coverImage: /posts/gustavo-2.jpg
 ---
 
-:::align-right ls-compact fs-11:::*Nada se vive antes ni después.*
-
-:::align-right ls-compact fs-11:::*No hay conjugación en la existencia*
-
-:::align-right ls-compact fs-11:::*más que en tiempo presente.*
+:::align-right ls-compact fs-11:::*Nada se vive antes ni después.*\
+*No hay conjugación en la existencia*\
+*más que en tiempo presente.*
 
 :::align-right fs-11:::«Memoria», José Emilio Pacheco
 
