@@ -13,7 +13,7 @@ coverImage: /posts/alejandro-2.jpg
 :::align-right fs-11:::L*a muerte*\
 *es el hilo de oro que enredamos entre los muebles,*\
 *entre las plantas límpidas del jardín*\
-**«I»,** en** ***Ese espacio, ese jardín*, Coral Bracho
+«I», en *Ese espacio, ese jardín*, Coral Bracho
 
 Soy yo de nuevo,\
 habitación que recorre los muros, sin dibujos, pinturas o litografías\
@@ -47,12 +47,7 @@ Caen a montones los granados, rojo es el suelo de su canto, su zumbido, su letan
 Alguien confesó un susurro al aire y nadie osó detenerlo, ni las ramas ni el polen:\
 *Nunca deseé una muerte amable en la serenidad de mi casa*
 
-```
-
-```
-
 <figure class="image-block align-center">
   <img src="/posts/alejandro.jpg" />
   <figcaption class="caption">Fotografía de Elle Draper</figcaption>
 </figure>
-
