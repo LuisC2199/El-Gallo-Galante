@@ -10,13 +10,15 @@ presentacion:
 coverImage: /posts/gustavo-2.jpg
 ---
 
-:::align-right fs-11:::*Nada se vive antes ni después.*\
-*No hay conjugación en la existencia*\
-*más que en tiempo presente.*
+:::align-right ls-compact fs-11:::*Nada se vive antes ni después.*
+
+:::align-right ls-compact fs-11:::*No hay conjugación en la existencia*
+
+:::align-right ls-compact fs-11:::*más que en tiempo presente.*
 
 :::align-right fs-11:::«Memoria», José Emilio Pacheco
 
-:::align-right:::* *
+:::align-right:::
 
 :::align-justify:::<span class="dropcap">L</span>a ronda nocturna apenas empezaba, pero él llevaba días agotado. Trabajar por la noche no le hacía nada bien: la visión se le atrofiaba cada vez más; la columna se le enchuecaba con cada noche dentro del auto; y el hecho de estar atento a qué clase de usuario subía con destino a los “puntos rojos”, como decían sus compañeros de profesión, le angustiaba, pues no sería la primera vez que lo despojaban de lo mucho o poco que hubiera ganado durante el turno.
 
@@ -88,12 +90,7 @@ coverImage: /posts/gustavo-2.jpg
 
 —El niño se fue.
 
-```
-
-```
-
 <figure class="image-block align-center">
   <img src="/posts/gustavo.jpg" />
   <figcaption class="caption">Fotografía de Nellya Wahyuning</figcaption>
 </figure>
-
