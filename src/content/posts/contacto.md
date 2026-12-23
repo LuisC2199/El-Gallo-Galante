@@ -22,13 +22,13 @@ Mi mano se extendió nerviosa hacia el pomo. El frío del metal caló hasta el b
 
 :::align-justify:::Vi los camiones blindados y los uniformes verdes. Ahora ya estaban por toda la ciudad. Su presencia se intuía desde la última vez que bajé al centro. La construcción del muro avanzaba a dentadas de remolque. Necesitaba conseguir los documentos que demostraran que era residente de pleno derecho. Me sentí como un perro en busca de su pedigrí.
 
-:::align-justify:::**«**CONORRATAS, CONORRATAS**»**, gritaban los militares en los puestos de control. Señalaban a la gente de los conos, aquella que ya no podría pasar. Nunca más.
+:::align-justify:::«CONORRATAS, CONORRATAS», gritaban los militares en los puestos de control. Señalaban a la gente de los conos, aquella que ya no podría pasar. Nunca más.
 
 :::align-justify:::La palabra perseguía en los muros de la ciudad:
 
-:::align-justify:::**«**¿ACASO DARÍAS LA BIENVENIDA A LA PORQUERÍA EN TU CASA? NO A LOS ‘CONORRATAS**»**
+:::align-justify:::**«**¿ACASO DARÍAS LA BIENVENIDA A LA PORQUERÍA EN TU CASA? NO A LOS ‘CONORRATAS»
 
-:::align-justify:::**«**CONORRATAS: NO LOS DEJES PASAR O TE ARREPENTIRÁS**»**
+:::align-justify:::«CONORRATAS: NO LOS DEJES PASAR O TE ARREPENTIRÁS»
 
 :::align-justify:::Los carteles denunciaban.
 
@@ -64,12 +64,7 @@ Mi mano se extendió nerviosa hacia el pomo. El frío del metal caló hasta el b
 
 :::align-justify:::Apago la televisión. Recojo los alimentos que todavía siguen en el suelo. En el pasillo, escucho unos pasos que se detienen. Me acerco a la puerta. Siento el calor de un cuerpo al otro lado.
 
-```
-
-```
-
 <figure class="image-block align-center">
   <img src="/posts/laura.jpg" />
   <figcaption class="caption">Fotografía de Orkhan Sweden</figcaption>
 </figure>
-
