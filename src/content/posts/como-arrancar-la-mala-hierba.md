@@ -1,6 +1,6 @@
 ---
 title: Cómo arrancar la mala hierba
-date: 2026-12-27
+date: 2026-12-29
 category: Ensayo
 status: draft
 issue: ano-1-numero-2
