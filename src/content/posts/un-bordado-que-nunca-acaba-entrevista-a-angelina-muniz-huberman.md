@@ -21,10 +21,6 @@ presentacion:
 
 :::align-right:::Javier Paláu Hernández
 
-```
-
-```
-
 :::align-justify:::**JPH:** Usted se define como una «rebelde de la literatura» y ha utilizado el término «novelo» (en *La burladora de Toledo*) jugando incluso con el género de la novela y sus límites. Esa rebeldía no es solo formal: usted ha dicho que el lector es parte suya, que sin él no podría existir, y que «provocar inquietud está mal para las autoridades». Me interesa pensar ambas cosas juntas. Sus novelas híbridas, sus seudomemorias, sus trasmutaciones, sus arritmias —esa irregularidad deliberada del ritmo y del género— parecen una manera de inquietar al lector, de sacarlo de lo previsible y de exigirle una participación que el mercado actual parece no pedir. ¿Ve una continuidad entre esa rebeldía formal y la rebeldía que incomoda a las autoridades? ¿Y cómo se sostiene hoy ese circuito entre una autora que no quiere tranquilizar, un lector que acepta ser parte del libro y un mercado editorial que resiste la lógica de lo inmediato?
 
 :::align-justify indent-1:::**AM-H:** Puedo ser «rebelde de la literatura» y también «trasgresora» en referencia tanto a los géneros literarios, la puntuación, los temas, la tipografía. Por autoridades entiendo más bien a quien es incapaz de cuestionar lo que la colectividad acepta. Es decir, no sigo la corriente. En cuanto a las editoriales las hay para todos los gustos: comerciales e independientes.
