@@ -1,12 +1,13 @@
 ---
 title: "«La palabra es el sustento de la vida humana»: Entrevista a Angelina Muñiz-Huberman"
-date: 2026-12-28
+date: 2026-12-29
 category: Crítica
 status: draft
 issue: ano-1-numero-2
 author: javier-palau
 presentacion:
   dropCapMode: manual
+coverImage: /posts/amh.jpg
 ---
 
 :::align-right:::Diciembre de 2026
@@ -20,10 +21,6 @@ presentacion:
 :::align-justify:::	A comienzos de 2026, Angelina me abrió, tan amable y accesible, las puertas de su casa y me ha permitido entablar una relación que para mí está llena de respetuosa reverencia. De mis visitas a la torre de Mixcoac, donde vive con Alberto, su esposo, nació esta entrevista. Agradezco a Angelina su hospitalidad y su disposición, así como su generosidad para con *El Gallo Galante*. Hoy celebramos con ella sus 90 años y presentamos con entusiasmo esta pequeña entrevista que el lector tiene ante sus ojos.
 
 :::align-right:::Javier Paláu Hernández
-
-```
-
-```
 
 :::align-justify:::**JPH:** Usted se define como una «rebelde de la literatura» y ha utilizado el término «novelo» (en *La burladora de Toledo*) jugando incluso con el género de la novela y sus límites. Esa rebeldía no es solo formal: usted ha dicho que el lector es parte suya, que sin él no podría existir, y que «provocar inquietud está mal para las autoridades». Me interesa pensar ambas cosas juntas. Sus novelas híbridas, sus seudomemorias, sus trasmutaciones, sus arritmias —esa irregularidad deliberada del ritmo y del género— parecen una manera de inquietar al lector, de sacarlo de lo previsible y de exigirle una participación que el mercado actual parece no pedir. ¿Ve una continuidad entre esa rebeldía formal y la rebeldía que incomoda a las autoridades? ¿Y cómo se sostiene hoy ese circuito entre una autora que no quiere tranquilizar, un lector que acepta ser parte del libro y un mercado editorial que resiste la lógica de lo inmediato?
 
@@ -112,3 +109,13 @@ presentacion:
 :::align-justify:::**JPH:** Con más de sesenta años escribiendo, ¿qué le sigue asombrando del mundo, de la gente, de las palabras? ¿Hay algo que la sorprenda todavía como cuando era niña?
 
 :::align-justify indent-1:::**AM-H:** Creo que no he perdido mi relación con la infancia, lo que me permite asombrarme. Por un lado, la imaginación, por otro la sorpresa. Las palabras acuden y sorprende por qué llegaron unas y no otras. Cuando cumplí doce años le pedí a mis padres que me regalaran una enciclopedia pues quería aprender todas las palabras y los sucesos del mundo. Me parecía un misterio cómo en un libro cabía todo. Me regalaron la enciclopedia Espasa Calpe que en esa época, los años 40-50, tenía cinco o seis volúmenes y venía con un portalibros de madera de una pieza donde encajaba perfectamente. Lo que me sorprende a la fecha es la desigualdad entre los avances tecnológicos y científicos frente al comportamiento humano que suele ser el mismo y hasta en retroceso. Recuerdo una frase atribuida a Lord Byron: «Mientras más conozco a los hombres más aprecio a mi perro».
+
+```
+
+```
+
+<figure class="image-block align-center">
+  <img src="/posts/amh2.jpg" />
+  <figcaption class="caption">Fotografía del Boletín número 53 de la Dirección General de Comunicación Social de la Universidad Nacional Autónoma de México</figcaption>
+</figure>
+
