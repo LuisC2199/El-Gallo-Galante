@@ -6,7 +6,8 @@ status: draft
 issue: ano-1-numero-2
 author: nuria-kaiser
 presentacion:
-  dropCapMode: manual
+  dropCapMode: none
+coverImage: /posts/pexels-shahrukhdawarkhan-41573946.jpg
 ---
 
 Querido Salman:
@@ -28,3 +29,13 @@ Querido Salman:
 :::align-justify:::Tu nombre, pieza ingrávida sobre el sendero de la historia.
 
 :::align-justify:::Tu nombre, palabra aguda que pronuncié aquella noche a medio camino. Tu nombre, que dije correcto en mi lengua mestiza y doblemente colonizada, mi lengua del corazón, mi lengua adoptiva, mi lengua literaria, mi lengua histórica, mi puente hacia ti. Tu nombre. *Salmán.*
+
+```
+
+```
+
+<figure class="image-block align-center">
+  <img src="/posts/in-den-haag-demonstreren-ca-5000-moslims-tegen-het-boek-the-satanic-verses-e497fb.jpg" />
+  <figcaption class="caption">Musulmanes protestan en La Haya contra el libro de Salman Rushdie, sus editores y simpatizantes en 1989, tras la fetua emitida en su contra y años antes de los atentados que sufrió el autor. Fotografía de Rob C. Croes.</figcaption>
+</figure>
+
