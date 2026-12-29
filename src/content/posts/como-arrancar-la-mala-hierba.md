@@ -2,7 +2,7 @@
 title: Cómo arrancar la mala hierba
 date: 2026-12-29
 category: Ensayo
-status: draft
+status: published
 issue: ano-1-numero-2
 author: isi-platas
 coverImage: /posts/isiplatas.jpg
