@@ -702,6 +702,8 @@ function ToolBtn({ title, onClick, active, disabled, className = "", children }:
     <button
       type="button"
       title={title}
+      aria-label={title}
+      aria-pressed={active}
       onClick={(e) => {
         e.preventDefault();
         onClick();

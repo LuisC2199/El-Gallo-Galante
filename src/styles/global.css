@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./drop-caps.css";
+@import "./article-notes.css";
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }

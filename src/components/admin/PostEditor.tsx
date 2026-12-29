@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Admin – editable post editor (frontmatter form + body textarea)
 // ---------------------------------------------------------------------------
-import { useEffect, useState, useCallback, lazy, Suspense } from "react";
+import { useEffect, useState, useCallback, useRef, lazy, Suspense } from "react";
 import { useEditorRevision } from "./useEditorRevision";
 import type {
   FilePayload,
@@ -15,7 +15,6 @@ import type {
   RestoreResponse,
 } from "../../lib/admin/types";
 import ImageUploadField from "./ImageUploadField";
-import PostPreviewPanel from "./PostPreviewPanel";
 import ConfirmDialog from "./ConfirmDialog";
 import HistoryPanel from "./HistoryPanel";
 import {
@@ -28,6 +27,7 @@ import {
 } from "./EditorFields";
 
 const MilkdownEditor = lazy(() => import("./MilkdownEditor"));
+const PostPreviewPanel = lazy(() => import("./PostPreviewPanel"));
 
 // ---- Constants ----
 
@@ -119,6 +119,12 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
 
   // View mode
   const [viewMode, setViewMode] = useState<"edit" | "preview">("edit");
+  const lastField = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (viewMode === "edit" && lastField.current?.isConnected) {
+      lastField.current.focus({ preventScroll: true });
+    }
+  }, [viewMode]);
 
   // Actions state
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -350,15 +356,19 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
         }
       />
 
-      {viewMode === "preview" ? (
-        <PostPreviewPanel
-          frontmatter={frontmatter}
-          body={body}
-          authors={authors}
-        />
-      ) : (
-      <div className="flex-1 overflow-y-auto p-6">
-      <div className="max-w-3xl">
+      {viewMode === "preview" && (
+        <Suspense fallback={<LoadingMessage text="Cargando vista previa…" />}>
+          <PostPreviewPanel frontmatter={frontmatter} body={body} authors={authors} />
+        </Suspense>
+      )}
+      {/* Keep the same scroll container, ProseMirror selection and undo stack. */}
+      <div hidden={viewMode === "preview"} className="flex-1 overflow-y-auto px-6 pb-6"
+        onFocusCapture={(event) => {
+          if (event.target.matches("input, textarea, select, .milkdown > .ProseMirror")) {
+            lastField.current = event.target;
+          }
+        }}>
+      <div className="max-w-3xl pt-6">
         {/* ---- Frontmatter fields ---- */}
         <section className="mb-8 space-y-4">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">
@@ -561,8 +571,6 @@ export default function PostEditor({ slug, onDirtyChange, onDelete, onDuplicate 
         </section>
       </div>
       </div>
-      )}
-
       {showDeleteConfirm && (
         <ConfirmDialog
           title="Eliminar publicación"

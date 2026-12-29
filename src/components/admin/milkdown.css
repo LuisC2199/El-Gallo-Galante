@@ -224,3 +224,60 @@
   opacity: 0.35;
   cursor: default;
 }
+
+.note-tool {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #44403c;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+.note-tool:hover, .note-tool[aria-pressed="true"] { background: #e7e5e4; }
+.note-tool:disabled { opacity: .45; cursor: default; }
+.note-tool span { font-family: Georgia, serif; font-weight: bold; margin-right: 0.15rem; }
+.milkdown-wrapper [data-note] {
+  cursor: pointer;
+  color: #44403c;
+  background: #f5f5f4;
+  border-radius: 0.25rem;
+  scroll-margin-top: 7rem;
+}
+.milkdown-wrapper [data-note]:hover { background: #e7e5e4; }
+.milkdown-wrapper [data-note="footnote"] {
+  padding: 0 .3rem;
+  vertical-align: super;
+  font: 600 0.75rem/1.4 Inter, sans-serif;
+}
+.milkdown-wrapper [data-note="footnote"]::before { content: attr(data-number); }
+.milkdown-wrapper [data-note="editorialNote"] {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.milkdown-wrapper [data-note="editorialNote"] strong {
+  display: block;
+  font-size: 0.75rem;
+}
+.note-dialog {
+  width: min(30rem, 94vw);
+  margin: auto;
+  padding: 1.5rem;
+  background: white;
+  color: #292524;
+  border-radius: .8rem;
+  box-shadow: 0 16px 60px #1c191730;
+  font-size: .875rem;
+}
+.note-dialog::backdrop { background: #1c191766; }
+.note-dialog .note-composer .ProseMirror {
+  padding: 0.8rem;
+  min-height: 7rem;
+  max-height: 35vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}

@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 
 import { useRef, useCallback, Component, type ReactNode } from "react";
-import { Editor, defaultValueCtx, rootCtx, serializerCtx, type KeymapItem } from "@milkdown/kit/core";
+import { Editor, defaultValueCtx, editorViewOptionsCtx, rootCtx, serializerCtx, type KeymapItem } from "@milkdown/kit/core";
 import { commonmark } from "@milkdown/kit/preset/commonmark";
 import { history } from "@milkdown/kit/plugin/history";
 import { indent } from "@milkdown/kit/plugin/indent";
@@ -22,6 +22,8 @@ import FormattingToolbar from "./FormattingToolbar";
 import ImageInsertButton from "./ImageInsertButton";
 import { textAlignPlugins } from "./text-align-plugin";
 import { inlineSizePlugins } from "./inline-size-plugin";
+import { notePlugins } from "./note-plugin";
+import NoteTools from "./NoteTools";
 import type { MediaUploadTarget } from "../../lib/admin/types";
 
 // ---------------------------------------------------------------------------
@@ -135,6 +137,8 @@ function sanitizeEditorMarkdown(markdown: string): string {
 const poetryPasteCleanup = $prose((ctx) => new Plugin({
   props: {
     handlePaste(view, event) {
+      // Keep rich clipboard data when moving annotated verses within the editor.
+      if (event.clipboardData?.getData("text/html").includes("data-note-body=")) return false;
       const text = event.clipboardData?.getData("text/plain") ?? "";
       if (!looksLikePoemPaste(text)) return false;
 
@@ -168,6 +172,12 @@ function MilkdownInner({ initialValue, onChange }: InnerProps) {
       Editor.make()
         .config((ctx) => {
           ctx.set(rootCtx, root);
+          // Keep a keyboard-driven caret below the two-row sticky toolbar.
+          ctx.update(editorViewOptionsCtx, (options) => ({
+            ...options,
+            scrollThreshold: { top: 76, bottom: 8, left: 0, right: 0 },
+            scrollMargin: { top: 84, bottom: 16, left: 0, right: 0 },
+          }));
           // Empty/whitespace-only Markdown (e.g. a brand-new post with no body)
           // produces an empty remark AST, which Milkdown converts to a ProseMirror
           // doc with zero block nodes. Zero blocks = no valid cursor positions =
@@ -184,6 +194,7 @@ function MilkdownInner({ initialValue, onChange }: InnerProps) {
         })
         .use(commonmark)
         .use(textAlignPlugins)
+        .use(notePlugins)
         .use(inlineSizePlugins)
         // Milkdown's markdownUpdated listener waits 200 ms. A save or restore
         // can happen during that delay, so sync changes with the document view.
@@ -248,10 +259,11 @@ interface ToolbarProps {
 
 function Toolbar({ imageTarget }: ToolbarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-1 px-3 py-1.5 bg-stone-50 border-b border-stone-200 text-[11px]">
+    <div className="sticky top-0 z-10 flex flex-wrap items-center gap-1 px-3 py-1.5 rounded-t-lg bg-stone-50 border-b border-stone-200 text-[11px]">
       <FormattingToolbar />
       <span className="mx-1 h-4 w-px bg-stone-200 shrink-0" />
       <ImageInsertButton target={imageTarget} />
+      <NoteTools />
     </div>
   );
 }
@@ -292,7 +304,7 @@ export default function MilkdownEditor({
 
   return (
     <EditorErrorBoundary>
-      <div className="milkdown-wrapper rounded-lg border border-stone-200 bg-white overflow-hidden">
+      <div className="milkdown-wrapper rounded-lg border border-stone-200 bg-white">
         <MilkdownProvider>
           <Toolbar imageTarget={imageTarget} />
           <MilkdownInner initialValue={normalizedValue} onChange={stableOnChange} />

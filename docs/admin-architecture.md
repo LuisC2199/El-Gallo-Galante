@@ -18,7 +18,7 @@ El admin es una aplicación React de página única montada dentro de Astro vía
 | Editor Markdown | Milkdown 7.x (ProseMirror) |
 | Almacenamiento | GitHub Contents API |
 | Parseo frontmatter | gray-matter |
-| Renderizado Markdown | marked |
+| Vista previa de publicaciones | unified, remark y rehype con las mismas reglas de notas y formato que Astro |
 | Hosting | Cloudflare Workers |
 
 ### Diagrama de flujo
@@ -237,8 +237,9 @@ Campo `status` en el frontmatter de publicaciones:
 | `AuthorEditor` | Editor de autor — formulario + biografía Markdown |
 | `IssueEditor` | Editor de número — formulario + posts destacados |
 | `PostList` / `AuthorList` / `IssueList` | Paneles de lista con búsqueda, filtros, ordenamiento |
-| `MilkdownEditor` | Wrapper del editor Milkdown con barra literaria e inserción de imágenes |
-| `LiteraryToolbar` | Botones de formato literario (epígrafe, dedicatoria, firma, etc.) |
+| `MilkdownEditor` | Editor Milkdown con barra fija de formato, imágenes y notas |
+| `NoteTools` | Inserción y edición de notas al pie y notas editoriales |
+| `note-plugin` | Une cada referencia con su nota mientras se edita. Guarda las notas al pie en Markdown y las editoriales con el prefijo `:::nota-editorial:::` |
 | `ImageInsertButton` | Botón para subir e insertar imágenes inline |
 | `PostPreviewPanel` | Vista previa de la publicación con estilos del sitio |
 | `HistoryPanel` | Panel de historial de commits y restauración |

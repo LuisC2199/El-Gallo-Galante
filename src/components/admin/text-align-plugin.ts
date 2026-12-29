@@ -43,6 +43,7 @@
 // ---------------------------------------------------------------------------
 
 import { $node, $remark } from "@milkdown/kit/utils";
+import { editorialPrefix } from "../../lib/remark-align-public.mjs";
 import {
   paragraphAttr,
   headingAttr,
@@ -364,7 +365,7 @@ function domChildrenToMdast(el: Node): any[] {
   return out;
 }
 
-export const remarkAlignPlugin = $remark("remarkAlign", () => () => (tree: any) => {
+export const remarkAlignPlugin = $remark("remarkAlign", () => () => function formatBlocks(tree: any) {
   if (!tree.children) return;
 
   for (let i = 0; i < tree.children.length; i++) {
@@ -374,6 +375,7 @@ export const remarkAlignPlugin = $remark("remarkAlign", () => () => (tree: any) 
     //    remark-parse resolved these into block nodes; we parse + strip the
     //    prefix and attach textAlign / lineSpacing as data for parseMarkdown.
     if (node.type === "paragraph" || node.type === "heading") {
+      if (node.children?.[0]?.value?.startsWith(editorialPrefix)) continue;
       const style = parseBlockPrefix(node);
       stripTerminalHardBreakMarker(node);
       if (style) {
@@ -390,7 +392,10 @@ export const remarkAlignPlugin = $remark("remarkAlign", () => () => (tree: any) 
 
     // 2. Legacy format: raw HTML blocks emitted by the old serializer.
     //    Convert on load; the new serializer will write clean syntax on save.
-    if (node.type !== "html") continue;
+    if (node.type !== "html") {
+      if (node.children) formatBlocks(node);
+      continue;
+    }
 
     const pMatch = STYLED_P_RE.exec(node.value);
     if (pMatch) {

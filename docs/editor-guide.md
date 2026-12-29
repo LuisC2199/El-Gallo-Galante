@@ -49,7 +49,7 @@ El admin se divide en tres zonas:
    - **Cover Image / Featured Image** — imágenes asociadas.
    - **Image Position** — posición de la imagen principal (top, center, bottom).
 3. Edita el cuerpo Markdown usando el editor Milkdown.
-4. Haz clic en **Save** en la barra superior.
+4. Haz clic en **Guardar** en la barra superior.
 
 ### Estado de publicación (Status)
 
@@ -82,33 +82,36 @@ El editor de cuerpo usa [Milkdown](https://milkdown.dev), un editor rico de Mark
 
 ### Uso básico
 
-- Escribe Markdown normal: `# Título`, `**negrita**`, `*itálica**`, listas, etc.
+- Escribe Markdown normal: `# Título`, `**negrita**`, `*itálica*`, listas, etc.
 - El editor renderiza el Markdown visualmente mientras escribes.
 - Los atajos de teclado estándar funcionan: `Ctrl+B` (negrita), `Ctrl+I` (itálica), `Ctrl+Z` (deshacer).
 
-### Barra de herramientas literarias
+### Barra de herramientas y notas
 
-Encima del editor hay botones de formato especial para la revista:
+La barra permanece visible al desplazarte por el texto. Usa **Cita** para dar formato de cita a un párrafo, **Nota al pie** para explicar un pasaje y **Nota editorial** para añadir una aclaración independiente. Ambas notas se publican con el artículo.
 
-| Botón | Uso | HTML generado |
-|-------|-----|---------------|
-| Epígrafe | Cita introductoria de un texto | `<blockquote class="epigrafe">` |
-| Dedicatoria | Dedicatoria del autor | `<p class="dedicatoria">` |
-| Nota al pie | Nota editorial o aclaratoria | `<span class="footnote">` |
-| Separador | División entre secciones | `<hr class="section-break">` |
-| Firma | Firma del autor al final | `<p class="poem-signature">` |
-| Cita en bloque | Cita larga dentro del texto | `<blockquote>` |
-| Texto centrado | Párrafo centrado | `<p class="text-center">` |
-| Texto derecha | Alineación a la derecha | `<p class="text-right">` |
-| Justificado | Texto justificado | `<p class="text-justify">` |
-| Letra capitular | Letra inicial grande decorativa | `<span class="dropcap">` |
-| Meta epistolar | Contexto de cartas (lugar, fecha) | `<p class="meta-epistolar">` |
+#### Nota al pie
 
-Para usar: haz clic en el botón correspondiente. Se insertará un bloque HTML en la posición del cursor. Reemplaza el texto de ejemplo con tu contenido.
+1. Coloca el cursor donde debe aparecer el número o selecciona una frase. La referencia quedará al final de la selección y conservarás el texto original.
+2. Pulsa **Nota al pie** y escribe la aclaración. Puedes usar **Negrita** y **Cursiva**. Para añadir un enlace, selecciona las palabras, pulsa **Enlace**, escribe la dirección completa y pulsa **Aplicar**.
+3. Pulsa **Insertar nota**. El número se asigna según el orden de lectura. Al mover una referencia con cortar y pegar, su nota la acompaña.
+4. En **Vista previa**, pulsa el número para ir a **Notas** al final del texto. Usa **↩** para volver al pasaje.
+
+#### Nota editorial
+
+Coloca el cursor en el párrafo que debe preceder a la aclaración. Pulsa **Nota editorial**, escribe el texto y pulsa **Insertar nota**. Aparecerá un bloque titulado «Nota editorial» después de ese párrafo, sin número. En una lista o una cita, el bloque aparecerá después de la lista o la cita completa.
+
+#### Corregir o quitar una nota
+
+- En **Editar**, pulsa el número o el bloque editorial. Elige **Guardar cambios**, **Eliminar nota** o **Cancelar**. También puedes cerrar con **Esc**.
+- Usa **Deshacer** y **Rehacer** si necesitas recuperar una nota. La numeración se actualiza sola.
+- Pulsa **Guardar** en la barra superior para guardar la publicación con sus notas.
+
+Las notas antiguas escritas a mano conservan su formato y su numeración original. Revisa los números antes de combinar notas manuales y automáticas en un mismo artículo.
 
 ### Insertar imágenes en el cuerpo
 
-1. Haz clic en el botón **Image** (ícono de imagen) en la barra de herramientas.
+1. Haz clic en el botón **Imagen** en la barra de herramientas.
 2. En el diálogo, selecciona o arrastra una imagen.
 3. Opcionalmente agrega un pie de foto (caption) y alineación (izquierda, centro, derecha).
 4. La imagen se sube automáticamente a GitHub y se inserta como HTML `<figure>`.
@@ -117,11 +120,11 @@ Para usar: haz clic en el botón correspondiente. Se insertará un bloque HTML e
 
 ## Vista previa (Preview)
 
-1. En la barra superior del editor, cambia de **Edit** a **Preview**.
+1. En la barra superior del editor, cambia de **Editar** a **Vista previa**.
 2. La vista previa renderiza la publicación con los estilos del sitio real.
 3. Incluye la presentación completa: epígrafes, dedicatorias, letra capitular, etc.
 4. La vista previa funciona para publicaciones en cualquier estado (Draft, Review, Published).
-5. Los cambios no guardados se muestran en la vista previa en tiempo real.
+5. La vista previa incluye los cambios sin guardar. Vuelve a **Editar** para seguir en el mismo punto y conservar el historial de deshacer.
 
 ---
 

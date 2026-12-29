@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
-import { remarkAlignPublic } from './src/lib/remark-align-public.mjs';
+import { remarkAlignPublic, noteLabels } from './src/lib/remark-align-public.mjs';
 import { publicImages } from './scripts/public-images.mjs';
 
 // https://astro.build/config
@@ -18,6 +18,7 @@ export default defineConfig({
     // Strip :::align-TYPE::: prefixes emitted by the admin editor and apply
     // text-align CSS so public post pages render alignment correctly.
     remarkPlugins: [remarkAlignPublic],
+    remarkRehype: noteLabels,
   },
 
   integrations: [react(), publicImages()],

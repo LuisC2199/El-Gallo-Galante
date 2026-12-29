@@ -35,8 +35,7 @@
 // Read-only from the file system.  Modifies the in-memory mdast only.
 // Runs at Astro build time (SSG) and at runtime (SSR) for dynamic pages.
 //
-// FORMAT CONTRACT (must stay in sync with text-align-plugin.ts and
-//                   PostPreviewPanel.tsx)
+// FORMAT CONTRACT (must stay in sync with text-align-plugin.ts)
 // ──────────────────────────────────────
 //   BLOCK_PREFIX_RE = /^:::([^:]+):::/
 //   Align token:     align-(left|center|right|justify)
@@ -97,13 +96,24 @@ function stripTerminalHardBreakMarker(node) {
   }
 }
 
+export const editorialPrefix = ":::nota-editorial:::";
+
+export const noteLabels = {
+  footnoteLabel: "Notas",
+  footnoteBackLabel: (/** @type {number} */ index, /** @type {number} */ occurrence) =>
+    `Volver a la referencia ${index + 1}${occurrence > 1 ? " (" + occurrence + ")" : ""}`,
+};
+
 export function remarkAlignPublic() {
-  return function (tree) {
+  return function formatBlocks(tree) {
     if (!tree.children) return;
 
     for (const node of tree.children) {
       // Only paragraphs and headings carry block-style attrs.
-      if (node.type !== "paragraph" && node.type !== "heading") continue;
+      if (node.type !== "paragraph" && node.type !== "heading") {
+        if (node.children) formatBlocks(node);
+        continue;
+      }
 
       const children = node.children;
       if (!children || children.length === 0) continue;
@@ -114,6 +124,13 @@ export function remarkAlignPublic() {
       let indent = null;
 
       const first = children[0];
+      if (node.type === "paragraph" && first.type === "text" && first.value.startsWith(editorialPrefix)) {
+        first.value = first.value.slice(editorialPrefix.length);
+        node.data = { ...node.data, hName: "aside", hProperties: {
+          className: ["article-editorial-note"], ariaLabel: "Nota editorial",
+        }};
+        continue;
+      }
       // The prefix is always a plain text node; a block starting with
       // emphasis/strong/link has no alignment prefix.
       if (first.type === "text") {

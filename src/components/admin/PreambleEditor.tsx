@@ -150,8 +150,8 @@ export default function PreambleEditor({ onDirtyChange }: PreambleEditorProps) {
         onSave={handleSave}
       />
 
-      <div className="flex-1 overflow-y-auto p-6">
-        <div className="max-w-3xl">
+      <div className="flex-1 overflow-y-auto px-6 pb-6">
+        <div className="max-w-3xl pt-6">
           {/* ---- Frontmatter fields ---- */}
           <section className="mb-8 space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">

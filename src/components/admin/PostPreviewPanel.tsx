@@ -3,7 +3,8 @@
 // ---------------------------------------------------------------------------
 import dropCapCss from "../../styles/drop-caps.css?raw";
 import { useMemo } from "react";
-import { marked } from "marked";
+import { renderPreview } from "../../lib/render-preview";
+import noteCss from "../../styles/article-notes.css?raw";
 import type { AuthorSummary } from "../../lib/admin/types";
 
 interface PostPreviewPanelProps {
@@ -330,67 +331,6 @@ ${dropCapCss}
 // Helpers
 // ---------------------------------------------------------------------------
 
-// ---------------------------------------------------------------------------
-// Block-style prefix helpers (mirrors remark-align-public.mjs logic)
-// ---------------------------------------------------------------------------
-//
-// The Milkdown editor serializes textAlign and lineSpacing as an inline prefix
-// at the very start of a paragraph or heading:
-//
-//   :::align-right:::text          →  text-align: right
-//   :::ls-relaxed:::text           →  line-height: 1.75
-//   :::align-center ls-compact:::text  →  both
-//
-// After marked.parse() the prefix appears as literal text inside the opening
-// tag: <p>:::align-right:::...  This helper converts that to an inline style.
-// The same transformation is applied on the public site via remarkAlignPublic.
-// ---------------------------------------------------------------------------
-
-const PREVIEW_LINE_SPACING_CSS: Record<string, string> = {
-  compact: "1.2",
-  relaxed: "1.75",
-  loose:   "2.0",
-};
-const PREVIEW_FONT_SIZE_CSS: Record<string, string> = {
-  "9":  "0.75rem",
-  "10": "0.833rem",
-  "11": "0.917rem",
-  "14": "1.167rem",
-  "16": "1.333rem",
-  "18": "1.5rem",
-  "24": "2rem",
-  "30": "2.5rem",
-};
-const PREVIEW_TEXT_INDENT_CSS: Record<string, string> = {
-  "1": "2rem",
-  "2": "4rem",
-  "3": "6rem",
-  "4": "8rem",
-};
-const PREVIEW_VALID_ALIGNS = new Set(["left", "center", "right", "justify"]);
-
-/** Convert a raw token string (e.g. "align-right ls-relaxed fs-14 indent-1") to a CSS style string. */
-function blockPrefixToStyle(tokenStr: string): string {
-  const tokens = tokenStr.trim().split(/\s+/);
-  const styles: string[] = [];
-  for (const token of tokens) {
-    if (token.startsWith("align-")) {
-      const v = token.slice(6);
-      if (PREVIEW_VALID_ALIGNS.has(v) && v !== "left") styles.push(`text-align:${v}`);
-    } else if (token.startsWith("ls-")) {
-      const v = token.slice(3);
-      if (PREVIEW_LINE_SPACING_CSS[v]) styles.push(`line-height:${PREVIEW_LINE_SPACING_CSS[v]}`);
-    } else if (token.startsWith("fs-")) {
-      const v = token.slice(3);
-      if (PREVIEW_FONT_SIZE_CSS[v]) styles.push(`font-size:${PREVIEW_FONT_SIZE_CSS[v]}`);
-    } else if (token.startsWith("indent-")) {
-      const v = token.slice(7);
-      if (PREVIEW_TEXT_INDENT_CSS[v]) styles.push(`margin-left:${PREVIEW_TEXT_INDENT_CSS[v]}`);
-    }
-  }
-  return styles.join("; ");
-}
-
 function formatDate(value: unknown): string {
   if (!value) return "";
   try {
@@ -444,36 +384,7 @@ export default function PostPreviewPanel({
     const firma = String(pres.firma ?? "");
     const dropCapMode = String(pres.dropCapMode ?? "auto");
 
-    // Convert markdown body → HTML
-    // After marked renders, :::TOKEN::: prefixes emitted by the editor's
-    // toMarkdown serializer appear as literal text at the start of <p> and
-    // <hN> tags.  Replace them with inline style attributes so the preview
-    // reflects the actual per-block styling (alignment + line-height).
-    // The same transformation is applied on the public site via remarkAlignPublic.
-    // :::TOKEN::: contains only colons and word chars → never HTML-escaped.
-    let bodyHtml: string;
-    try {
-      const rawHtml = marked.parse(body, { async: false }) as string;
-      bodyHtml = rawHtml
-        // Paragraphs: <p>:::TOKEN:::…  →  <p style="…">…
-        .replace(
-          /<p>(:::([^:]+):::)/g,
-          (_m, _prefix, tokens) => {
-            const s = blockPrefixToStyle(tokens);
-            return s ? `<p style="${s}">` : "<p>";
-          },
-        )
-        // Headings: <h2>:::TOKEN:::…  →  <h2 style="…">…
-        .replace(
-          /<(h[1-6])>(:::([^:]+):::)/g,
-          (_m, tag, _prefix, tokens) => {
-            const s = blockPrefixToStyle(tokens);
-            return s ? `<${tag} style="${s}">` : `<${tag}>`;
-          },
-        );
-    } catch {
-      bodyHtml = `<p style="color:red">Error rendering Markdown body.</p><pre>${escapeHtml(body)}</pre>`;
-    }
+    const bodyHtml = renderPreview(body);
 
     // Build entry-content class list — mirrors [slug].astro exactly.
     // Font-size, line-height, and paragraph spacing come from PREVIEW_CSS
@@ -504,7 +415,8 @@ export default function PostPreviewPanel({
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-  <style>${PREVIEW_CSS}</style>
+  <style>${PREVIEW_CSS}
+${noteCss}</style>
 </head>
 <body class="min-h-screen antialiased">
   <div class="min-h-screen flex flex-col selection:bg-stone-200">
@@ -563,9 +475,25 @@ export default function PostPreviewPanel({
   return (
     <iframe
       srcDoc={html}
+      onLoad={(event) => {
+        // In srcDoc, fragment URLs resolve against the admin page. Navigate
+        // inside the sandbox without reloading it or allowing article scripts.
+        const doc = event.currentTarget.contentDocument;
+        doc?.addEventListener("click", (event) => {
+          const anchor = (event.target as Element).closest("a[data-footnote-ref],a[data-footnote-backref]");
+          const href = anchor?.getAttribute("href");
+          if (!href?.startsWith("#")) return;
+          event.preventDefault();
+          const destination = doc.getElementById(href.slice(1));
+          if (!destination) return;
+          if (destination.tagName !== "A") destination.tabIndex = -1;
+          destination.focus({ preventScroll: true });
+          destination.scrollIntoView({ block: "center" });
+        });
+      }}
       className="flex-1 w-full border-0 bg-white"
       sandbox="allow-same-origin"
-      title="Post preview"
+      title="Vista previa de la publicación"
     />
   );
 }
