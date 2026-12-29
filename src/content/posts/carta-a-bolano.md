@@ -2,7 +2,7 @@
 title: Carta a Roberto Bolaño
 date: 2026-12-29
 category: Epistolario
-status: draft
+status: published
 issue: ano-1-numero-2
 author: octavio-guerrero-torres
 presentacion:
