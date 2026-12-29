@@ -44,7 +44,9 @@ coverImage: /posts/amh.jpg
 
 :::align-justify indent-1:::**AM-H:** Mas bien es un habla abarcadora: novela-novelo. Hasta en la pronunciación, por ejemplo, la incorporación fonética, híbrida, de la ce y la ese con su matiz español y mexicano. Que, en mi caso, son espontáneos. En efecto, el exilio me da una libertad formal y de fondo, una identidad adquirida por la lengua y la literatura. Un estar en dos terrenos, por algo a mi generación literaria la llaman Hispanomexicana o Nepantla. Como anécdota: en México soy considerada española, pero en España me dicen que hablo «cantadito» y mi propia familia me llama «la mexicana».
 
-:::align-justify:::
+:::align-justify:::**JPH:** Usted pertenece a la generación Hispanomexicana, la que se llamó también “Nepantla” por el exilio republicano. Quisiera preguntarle por esas afinidades: ¿con quiénes se sintió más próxima en aquel México de los años setenta y ochenta, y con quiénes no? ¿Hubo autores con los que compartió búsquedas —la Cábala, el misticismo, el gusto por las formas híbridas— y otros de los que prefirió mantenerse a distancia? Al mirar atrás, ¿qué lugar ocupa esa generación en la literatura mexicana hoy en día? Y, si me permite añadir una pregunta aparte, su obra también se ha leído en diálogo con escritores judeomexicanos como Esther Seligson, que no pertenecen a la generación hispanomexicana. ¿Cómo ha vivido usted esa otra pertenencia?
+
+:::align-justify indent-1:::**AM-H:** Como he contado en *De cuerpo entero AMH* estoy incluida en el grupo de escritores que llegamos de niños con el exilio español. Por ser la más joven, junto con Federico Patán, primero fui alumna de Arturo Souto en la preparatoria, quien me invitó a ir a las reuniones de los Hispanomexicanos o Generación Nepantla, y años después fui colega de ellos. Sin embargo, por los orígenes me sentía cercana a ellos y aprendí de ellos, pero mis intereses y manera de escribir eran diferentes. También se me ha identificado con la Generación de la Ruptura, precisamente por mi literatura trasgresora, híbrida, diferente al resto. Me han interesado formas místicas de igual modo trasgresor y totalmente libre o herético. De ahí la influencia de Cábala, alquimia, gnosticismo. Temas éstos poco usuales en la literatura mexicana. Con Esther Seligson tenía afinidades y he escrito sobre su obra. Agrego la tradición criptojudía que es parte de mis herencias, lo que me hace más incorporativa aún. Creo mis propias antirreglas, sin olvidar el humor que es fuente de creación.
 
 :::align-justify:::**JPH:** Contó que de niña le decía a su madre que tenía «distintos cajones o varios departamentos en la cabeza» y que por eso puede escribir varios libros a la vez. ¿Cómo se organiza esa escritura simultánea? Los libros se contaminan entre sí, se prestan imágenes o preocupaciones, o cada cajón se mantiene hermético hasta que el libro se cierra?
 
@@ -110,12 +112,7 @@ coverImage: /posts/amh.jpg
 
 :::align-justify indent-1:::**AM-H:** Creo que no he perdido mi relación con la infancia, lo que me permite asombrarme. Por un lado, la imaginación, por otro la sorpresa. Las palabras acuden y sorprende por qué llegaron unas y no otras. Cuando cumplí doce años le pedí a mis padres que me regalaran una enciclopedia pues quería aprender todas las palabras y los sucesos del mundo. Me parecía un misterio cómo en un libro cabía todo. Me regalaron la enciclopedia Espasa Calpe que en esa época, los años 40-50, tenía cinco o seis volúmenes y venía con un portalibros de madera de una pieza donde encajaba perfectamente. Lo que me sorprende a la fecha es la desigualdad entre los avances tecnológicos y científicos frente al comportamiento humano que suele ser el mismo y hasta en retroceso. Recuerdo una frase atribuida a Lord Byron: «Mientras más conozco a los hombres más aprecio a mi perro».
 
-```
-
-```
-
 <figure class="image-block align-center">
   <img src="/posts/amh2.jpg" />
   <figcaption class="caption">Fotografía del Boletín número 53 de la Dirección General de Comunicación Social de la Universidad Nacional Autónoma de México</figcaption>
 </figure>
-
