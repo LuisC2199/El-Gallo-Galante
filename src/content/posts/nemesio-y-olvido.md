@@ -2,7 +2,7 @@
 title: Nemesio y Olvido
 date: 2026-12-29
 category: Narrativa
-status: draft
+status: published
 issue: ano-1-numero-2
 author: federico-rizzo
 coverImage: /posts/federicorizzo-2.jpg
