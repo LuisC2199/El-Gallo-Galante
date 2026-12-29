@@ -2,7 +2,7 @@
 title: Mudanza
 date: 2026-12-29
 category: Poesía
-status: draft
+status: published
 issue: ano-1-numero-2
 author: alejandro-roman-de-la-torre
 presentacion:
