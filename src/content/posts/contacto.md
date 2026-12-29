@@ -2,7 +2,7 @@
 title: Contacto
 date: 2026-12-29
 category: Narrativa
-status: draft
+status: published
 issue: ano-1-numero-2
 author: laura-ibanez-castejon
 coverImage: /posts/laura-2.jpg
