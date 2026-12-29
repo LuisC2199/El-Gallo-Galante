@@ -5,10 +5,12 @@ date: 2026-12-28
 number: No. 02
 coverImage: /covers/portada-numero-2.jpeg
 featuredPostSlugs:
-  - como-arrancar-la-mala-hierba
-  - a-despertar
   - dear-salman
   - contacto
+  - carta-a-virgina-woolf
+  - obra-literaria-de-angelina-muniz-huberman-un-recuento
+  - aire-de-bahia
+  - un-bordado-que-nunca-acaba-entrevista-a-angelina-muniz-huberman
 ---
 
 :::align-justify:::Hace algunos años creamos *El Gallo Galante* con el sencillo propósito de dialogar con nuestra época a través de la palabra. La revista nació de una curiosidad y de una crítica: la de quien no acepta lo que la colectividad da por bueno sin haberlo mirado por cuenta propia, de quien se atreve a cuestionar, a trasgredir. Con los años, esa determinación se ha incrementado y con ella la certeza de que hay escritores que encarnan la curiosidad y la crítica y su obra es prueba de este compromiso.
