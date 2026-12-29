@@ -2,7 +2,7 @@
 title: "«La palabra es el sustento de la vida humana»: Entrevista a Angelina Muñiz-Huberman"
 date: 2026-12-29
 category: Crítica
-status: draft
+status: published
 issue: ano-1-numero-2
 author: javier-palau
 presentacion:
