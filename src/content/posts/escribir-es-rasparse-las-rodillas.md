@@ -5,6 +5,7 @@ category: Ensayo
 status: draft
 issue: ano-1-numero-2
 author: jonathan-mirus
+coverImage: /posts/pexels-kjetil-hope-1574446-31001534-2.jpg
 ---
 
 Muchas veces escribir me remite al acto de caerse y rasparse. Como cuando era pequeño y me raspaba las manos o las rodillas después de barrerme para recuperar un balón, algo ahora imposible. Después de que el juego se paraba o la adrenalina bajaba, cobraba forma un dolor pequeño, pero constante. La carne se presentaba enrojecida, un poco lacerada, pero no lo suficiente para ameritar algo más profundo que el ardor del Merthiolate.
