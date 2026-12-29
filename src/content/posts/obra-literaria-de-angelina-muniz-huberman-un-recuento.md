@@ -5,6 +5,7 @@ category: Crítica
 status: draft
 issue: ano-1-numero-2
 author: angelina-muniz-huberman
+coverImage: /posts/whatsapp-image-2026-12-28-at-16-01-54.jpeg
 ---
 
 :::align-justify:::A sus noventa años, Angelina Muñiz-Huberman continúa escribiendo y preparando la publicacion de obras, de trabajos inéditos, de nuevas historias. Su obra es una que incluye más de cincuenta libros publicados hasta la fecha, esto sin contar las traducciones que ella misma ha realizado (algunas de la mano de su esposo, Alberto Huberman) ni su extensa labor académica ni de difusión. Dinámica, híbrida, cambiante y trasgresora, la obra literaria de Angelina Muñiz-Huberman se alza en el panorama actual de la literatura en México como una de sus voces más singulares y también más inclasificables. Con géneros por ella misma creados (las arritmas, las seudomemorias y las trasmutaciones), con novelas que se resisten a ser encasilladas como tal, y con una obra poética que oscila como un péndulo  entre lo tradicional y lo innovador, recorrer las páginas que ha escrito se vuelve un camino repleto de sorpresas, de reminiscencias y de juegos con la escritura.
