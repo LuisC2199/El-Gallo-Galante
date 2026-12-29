@@ -113,6 +113,6 @@ coverImage: /posts/amh.jpg
 :::align-justify indent-1:::**AM-H:** Creo que no he perdido mi relación con la infancia, lo que me permite asombrarme. Por un lado, la imaginación, por otro la sorpresa. Las palabras acuden y sorprende por qué llegaron unas y no otras. Cuando cumplí doce años le pedí a mis padres que me regalaran una enciclopedia pues quería aprender todas las palabras y los sucesos del mundo. Me parecía un misterio cómo en un libro cabía todo. Me regalaron la enciclopedia Espasa Calpe que en esa época, los años 40-50, tenía cinco o seis volúmenes y venía con un portalibros de madera de una pieza donde encajaba perfectamente. Lo que me sorprende a la fecha es la desigualdad entre los avances tecnológicos y científicos frente al comportamiento humano que suele ser el mismo y hasta en retroceso. Recuerdo una frase atribuida a Lord Byron: «Mientras más conozco a los hombres más aprecio a mi perro».
 
 <figure class="image-block align-center">
-  <img src="/posts/amh2.jpg" />
-  <figcaption class="caption">Fotografía del Boletín número 53 de la Dirección General de Comunicación Social de la Universidad Nacional Autónoma de México</figcaption>
+  <img src="/posts/angelina.jpg" />
+  <figcaption class="caption">Fotografia de Rafael Huberman</figcaption>
 </figure>
